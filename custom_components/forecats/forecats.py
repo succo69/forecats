@@ -4,6 +4,7 @@ import io
 import logging
 import random
 import textwrap
+from datetime import datetime
 from pathlib import Path
 
 from google import genai
@@ -97,17 +98,35 @@ def generate_pet_pic(data: GenerateRequest, config_dir: str) -> tuple[Path, Path
     resized_image = resize_image(image.copy(), data.final_image_size)
     optimized_image = recolor_image(resized_image, data.display_profile)
 
-    # Save images (pulisce l'estensione se l'utente ha scritto es. "mio_file.png")
+    # Save current images
     base_name = Path(data.output_filename).stem if data.output_filename else "forecats"
     original_filepath = static_dir / f"{base_name}_original.png"
     optimized_filepath = static_dir / f"{base_name}_optimized.png"
     image.save(original_filepath)
     optimized_image.save(optimized_filepath)
 
-    _LOGGER.info(f"Images saved to {static_dir} as {base_name}_original.png and {base_name}_optimized.png")
+    _LOGGER.info(
+        f"Images saved to {static_dir} as {base_name}_original.png and {base_name}_optimized.png"
+    )
+
+    # Save daily archive copy if archive_dir is configured
+    if data.archive_dir:
+        arch_path = Path(data.archive_dir)
+        archive_folder = arch_path if arch_path.is_absolute() else config_path / arch_path
+        archive_folder.mkdir(parents=True, exist_ok=True)
+
+        timestamp = datetime.now().strftime("%Y-%m-%d_%H%M%S")
+        archive_opt_path = archive_folder / f"{base_name}_{timestamp}.png"
+        optimized_image.save(archive_opt_path)
+        _LOGGER.info(f"Archived optimized image to {archive_opt_path}")
+
+        if data.archive_original:
+            archive_orig_path = archive_folder / f"{base_name}_{timestamp}_original.png"
+            image.save(archive_orig_path)
+            _LOGGER.info(f"Archived original image to {archive_orig_path}")
 
     return original_filepath, optimized_filepath
-    
+
 
 def load_prompt_history(filepath: Path) -> list[str]:
     """Load past prompts from file."""

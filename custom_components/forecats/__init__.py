@@ -24,7 +24,7 @@ SERVICE_SCHEMA = vol.Schema(
         vol.Required("location"): cv.string,
         vol.Optional("language", default="Italiano"): cv.string,
         vol.Required("forecast"): dict,
-        vol.Required("temperature_unit"): cv.string,  
+        vol.Required("temperature_unit"): cv.string,
         vol.Required("pets"): list[PET_SCHEMA],
         vol.Optional("input_image_paths", default=[]): [cv.string],
         vol.Optional("input_image_dir"): cv.string,
@@ -35,6 +35,8 @@ SERVICE_SCHEMA = vol.Schema(
         vol.Optional("display_profile"): cv.string,
         vol.Optional("output_dir"): cv.string,
         vol.Optional("output_filename", default="forecats"): cv.string,
+        vol.Optional("archive_dir"): cv.string,
+        vol.Optional("archive_original", default=False): cv.boolean,
     },
 )
 

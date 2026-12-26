@@ -15,6 +15,7 @@ class GenerateRequest(BaseModel):
     location: str
     forecast: dict
     temperature_unit: str
+    language: str = "Italiano"  # <--- Nuovo campo settabile
     pets: list[Pet]
     input_image_paths: list[str] | None = None
     input_image_dir: str | None = None

@@ -107,6 +107,7 @@ def generate_pet_pic(data: GenerateRequest, config_dir: str) -> tuple[Path, Path
     _LOGGER.info(f"Images saved to {static_dir} as {base_name}_original.png and {base_name}_optimized.png")
 
     return original_filepath, optimized_filepath
+    
 
 def load_prompt_history(filepath: Path) -> list[str]:
     """Load past prompts from file."""

@@ -151,6 +151,24 @@ blueprint:
               value: ""
             - label: "Spectra 6 (e-ink)"
               value: "spectra6"
+    output_dir:
+      name: Output directory
+      description: >
+        Folder where the generated PNG files will be saved (e.g. "/config/www/daily_forecats"
+        or "www/my_folder"). Leave blank for default (/config/www/daily_forecats).
+      default: ""
+      selector:
+        text: {}
+
+    output_filename:
+      name: Output filename
+      description: >
+        Base name for the output files (without .png). Will generate
+        <name>_original.png and <name>_optimized.png.
+      default: "forecats"
+      selector:
+        text: {}
+
 
 trigger:
   - trigger: time

@@ -27,9 +27,11 @@ class GenerateRequest(BaseModel):
 
     display_profile: str | None
 
-    # Nuovi campi configurabili per output
     output_dir: str | None = None
     output_filename: str = "forecats"
+
+    archive_dir: str | None = None
+    archive_original: bool = False
 
     @model_validator(mode="after")
     def check_images_provided(self):

@@ -178,6 +178,7 @@ variables:
   weather_entity_id: !input weather_entity
   display_profile_input: !input display_profile
   input_image_dir_input: !input input_image_dir
+  output_dir_input: !input output_dir
 
 action:
   - action: weather.get_forecasts
@@ -201,5 +202,6 @@ action:
       image_gen_resolution: !input image_gen_resolution
       final_image_size: !input final_image_size
       display_profile: "{{ display_profile_input if display_profile_input != '' else none }}"
-
+      output_dir: "{{ output_dir_input if output_dir_input != '' else none }}"
+      output_filename: !input output_filename
 mode: single

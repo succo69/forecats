@@ -151,6 +151,7 @@ blueprint:
               value: ""
             - label: "Spectra 6 (e-ink)"
               value: "spectra6"
+    
     output_dir:
       name: Output directory
       description: >
@@ -169,7 +170,19 @@ blueprint:
       selector:
         text: {}
 
+    archive_dir:
+      name: Archive directory
+      description: Cartella opzionale per lo storico giornaliero (es. "/config/media/forecats_archive")
+      default: ""
+      selector:
+        text: {}
 
+    archive_original:
+      name: Archive original image too
+      description: Salva nello storico anche la copia originale a colori
+      default: false
+      selector:
+        boolean: {}
 trigger:
   - trigger: time
     at: !input trigger_time
@@ -179,7 +192,8 @@ variables:
   display_profile_input: !input display_profile
   input_image_dir_input: !input input_image_dir
   output_dir_input: !input output_dir
-
+  archive_dir_input: !input archive_dir
+  
 action:
   - action: weather.get_forecasts
     target:
@@ -204,4 +218,7 @@ action:
       display_profile: "{{ display_profile_input if display_profile_input != '' else none }}"
       output_dir: "{{ output_dir_input if output_dir_input != '' else none }}"
       output_filename: !input output_filename
+      archive_dir: "{{ archive_dir_input if archive_dir_input != '' else none }}"
+      archive_original: !input archive_original
+      
 mode: single

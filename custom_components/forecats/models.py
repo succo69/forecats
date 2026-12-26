@@ -15,7 +15,7 @@ class GenerateRequest(BaseModel):
     location: str
     forecast: dict
     temperature_unit: str
-    language: str = "Italiano"  # <--- Nuovo campo settabile
+    language: str = "Italiano"
     pets: list[Pet]
     input_image_paths: list[str] | None = None
     input_image_dir: str | None = None
@@ -26,6 +26,10 @@ class GenerateRequest(BaseModel):
     final_image_size: str
 
     display_profile: str | None
+
+    # Nuovi campi configurabili per output
+    output_dir: str | None = None
+    output_filename: str = "forecats"
 
     @model_validator(mode="after")
     def check_images_provided(self):

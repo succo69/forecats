@@ -22,6 +22,7 @@ SERVICE_SCHEMA = vol.Schema(
     {
         vol.Required("gemini_api_key"): cv.string,
         vol.Required("location"): cv.string,
+        vol.Optional("language", default="Italiano"): cv.string,
         vol.Required("forecast"): dict,
         vol.Required("temperature_unit"): cv.string,  
         vol.Required("pets"): list[PET_SCHEMA],

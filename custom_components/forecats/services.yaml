@@ -8,6 +8,12 @@ generate_pet_picture:
       required: true
       selector:
         text:
+    language:
+      name: Language
+      description: Language for the weather text box
+      default: "Italiano"
+      selector:
+      text:
     forecast:
       description: Weather forecast data
       required: true

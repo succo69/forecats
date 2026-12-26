@@ -52,7 +52,12 @@ def generate_pet_pic(data: GenerateRequest, config_dir: str) -> tuple[Path, Path
     # Setup paths relative to HA config directory
     config_path = Path(config_dir)
     data_dir = config_path / "forecats_data"
-    static_dir = config_path / "www" / "daily_forecats"
+
+    if data.output_dir:
+        out_path = Path(data.output_dir)
+        static_dir = out_path if out_path.is_absolute() else config_path / out_path
+    else:
+        static_dir = config_path / "www" / "daily_forecats"
 
     data_dir.mkdir(parents=True, exist_ok=True)
     static_dir.mkdir(parents=True, exist_ok=True)
@@ -92,16 +97,16 @@ def generate_pet_pic(data: GenerateRequest, config_dir: str) -> tuple[Path, Path
     resized_image = resize_image(image.copy(), data.final_image_size)
     optimized_image = recolor_image(resized_image, data.display_profile)
 
-    # Save images
-    original_filepath = static_dir / "forecats_original.png"
-    optimized_filepath = static_dir / "forecats_optimized.png"
+    # Save images (pulisce l'estensione se l'utente ha scritto es. "mio_file.png")
+    base_name = Path(data.output_filename).stem if data.output_filename else "forecats"
+    original_filepath = static_dir / f"{base_name}_original.png"
+    optimized_filepath = static_dir / f"{base_name}_optimized.png"
     image.save(original_filepath)
     optimized_image.save(optimized_filepath)
 
-    _LOGGER.info(f"Images saved to {static_dir}")
+    _LOGGER.info(f"Images saved to {static_dir} as {base_name}_original.png and {base_name}_optimized.png")
 
     return original_filepath, optimized_filepath
-
 
 def load_prompt_history(filepath: Path) -> list[str]:
     """Load past prompts from file."""

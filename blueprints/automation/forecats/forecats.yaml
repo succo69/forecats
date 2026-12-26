@@ -33,6 +33,20 @@ blueprint:
       selector:
         text: {}
 
+    language:
+      name: Language
+      description: Language for the weather text box in the bottom left corner (e.g. "Italiano", "English", "Español").
+      default: "Italiano"
+      selector:
+        select:
+          custom_value: true
+          options:
+            - "Italiano"
+            - "English"
+            - "Español"
+            - "Français"
+            - "Deutsch"
+
     pets:
       name: Pets
       description: >
@@ -158,6 +172,7 @@ action:
     data:
       gemini_api_key: !input gemini_api_key
       location: !input location
+      language: !input language
       forecast: "{{ todays_forecast[weather_entity_id].forecast[0] }}"
       temperature_unit: "{{ state_attr(weather_entity_id, 'temperature_unit') }}"
       pets: !input pets

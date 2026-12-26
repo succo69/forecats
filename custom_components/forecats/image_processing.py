@@ -26,7 +26,7 @@ def resize_image(image: Image.Image, final_size: str) -> Image.Image:
         image,
         size=(width, height),
         method=Image.Resampling.LANCZOS,
-        centering=(0.5, 0.5),
+        centering=(0.0, 1.0),  # Anchored bottom-left to protect the weather box
     )
     return image
 

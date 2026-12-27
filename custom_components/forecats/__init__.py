@@ -33,7 +33,7 @@ SERVICE_SCHEMA = vol.Schema(
         vol.Required("image_gen_resolution"): cv.string,
         vol.Required("final_image_size"): cv.string,
         vol.Optional("display_profile"): cv.string,
-        vol.Optional("output_dir"): cv.string,
+        vol.Optional("output_dir", default="www/daily_forecats"): cv.string,
         vol.Optional("output_filename", default="forecats"): cv.string,
         vol.Optional("archive_dir"): cv.string,
         vol.Optional("archive_original", default=False): cv.boolean,
